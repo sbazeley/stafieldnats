@@ -8,6 +8,8 @@ It is a single static page (`index.html`) with all eight menu pages built in:
 Home, Explore, About Us, What's On, Projects, Photo Gallery, Resources and
 Contact Us. Open `index.html` in a browser to view it. No build step is needed.
 
+Live preview: https://starnaudfieldnats.netlify.app (Netlify redeploys on every push to `main`).
+
 ## Still to replace before going live
 
 - Event dates on Home and What's On are samples.
