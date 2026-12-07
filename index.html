@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St Arnaud Field Nats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and welcoming: a small country club inviting neighbours in
+   IDEA the club's own noticeboard and field notebook: photos pinned up, a programme, warm paper
+   PICTURE the rotating landscape banner over the Box-Ironbark country, kept from the current site
+   COLOUR the club's cream ground, forest green ink, wattle sand bands, golden Join accent
+   TYPE Libre Baskerville headings (the club's own), Open Sans text at a larger, easier size
+   LAYOUT same order as today: banner, menu, logo and title, intro, tiles, coming up, join, posts, footer; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#FEF6E8,#111a12);--ink:light-dark(#1d261d,#f1eadb);--soft:light-dark(#4a564a,#c4c9bd);
+--green:light-dark(#094C09,#a8d8a0);--greenbg:light-dark(#094C09,#1f4a1f);--sand:light-dark(#FFE9BF,#1c2a1c);
+--card:light-dark(#ffffff,#18231a);--line:light-dark(#e6d7b8,#2e3d2f);--gold:#F2B544;--goldink:#2a1d00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;color:var(--green);line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(26px,3.6vw,38px)}h2{font-size:clamp(22px,2.6vw,30px)}h3{font-size:19px}
+p{margin:0 0 1em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.sandband{background:var(--sand)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--green);color:var(--green);background:transparent;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--green) 10%,transparent)}
+.btn.solid{background:var(--greenbg);border-color:var(--greenbg);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--goldink)}
+.btn.gold:hover{background:#ffc75c}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sample{display:inline-block;font:600 12px/1 "Open Sans",sans-serif;padding:4px 8px;border-radius:6px;background:#fff3c4;color:#6b4a00;border:1px dashed #c99a2e;vertical-align:middle;margin-left:6px}
+.note{font-size:14px;color:var(--soft)}
+/* banner */
+.banner{position:relative;background:#2b2a1a}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:clamp(200px,34vw,400px)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.slide img,.slide svg{width:100%;height:100%;object-fit:cover}
+.slide figcaption{position:absolute;right:12px;bottom:34px;font-size:13px;color:#fff;background:rgba(0,0,0,.45);padding:3px 10px;border-radius:999px}
+.hello{position:absolute;left:max(4vw,66px);right:66px;bottom:clamp(30px,5vw,60px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);max-width:620px;pointer-events:none}
+.hello b{display:block;font:700 clamp(24px,4vw,44px)/1.1 "Libre Baskerville",serif}
+.hello span{font-size:clamp(15px,1.6vw,19px)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(254,246,232,.85);color:#094C09;font-size:22px;cursor:pointer}
+.arrow.l{left:10px}.arrow.r{right:10px}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:4px}
+.dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots button[aria-current=true]::after{background:#fff;transform:scale(1.25)}
+.pagebanner{height:clamp(110px,16vw,170px);position:relative;overflow:hidden;background:#3b3a22}
+.pagebanner img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.pagebanner b{position:absolute;left:max(4vw,16px);bottom:18px;color:#fff;font:700 clamp(24px,3.4vw,36px)/1.1 "Libre Baskerville",serif;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+/* menu */
+nav.menu{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.menu .wrap{display:flex;align-items:center;gap:6px;min-height:60px}
+.menu ul{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0;flex:1}
+.menu ul a{display:block;padding:10px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:600}
+.menu ul a:hover{background:var(--sand)}
+.menu ul a[aria-current=page]{background:var(--greenbg);color:#fff}
+.menu .tools{display:flex;gap:8px;align-items:center}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--green);cursor:pointer;display:grid;place-items:center}
+#menuBtn{display:none}
+@media(max-width:980px){#menuBtn{display:inline-flex}.menu ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);flex-direction:column;padding:8px max(4vw,16px) 16px;border-bottom:1px solid var(--line)}.menu ul.open{display:flex}.menu ul a{padding:12px 14px}.menu .wrap{justify-content:space-between}}
+/* title block */
+.titleblock{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;gap:16px;padding-top:28px}
+.titleblock img{width:92px;height:auto;border-radius:14px;background:#fff;padding:4px}
+.titleblock h1{text-align:center;margin:0}
+.intro{text-align:center;max-width:760px;margin:18px auto 0;font-family:"Libre Baskerville",serif;font-style:italic;color:var(--soft);font-size:17px}
+.aim{text-align:center;font:700 clamp(19px,2.2vw,24px)/1.35 "Libre Baskerville",serif;color:var(--green);margin:14px auto 0;max-width:640px;text-wrap:balance}
+@media(max-width:600px){.titleblock{grid-template-columns:64px minmax(0,1fr)}.titleblock img{width:64px}.titleblock h1{text-align:left;font-size:22px}.titleblock .sp{display:none}}
+/* cards and grids */
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g3,.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:340px){.g4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hello span,.slide figcaption{display:none}.hello b{font-size:22px}.tile{padding:14px}.tile b{font-size:16px}.tile span{font-size:14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 3px rgba(60,40,0,.06)}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--green)}
+.tile .ic{width:58px;height:58px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--green)}
+.tile b{font:700 18px/1.2 "Libre Baskerville",serif;color:var(--green)}
+.tile span{font-size:15px;color:var(--soft)}
+.tile.jt .ic{background:var(--gold);color:var(--goldink)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{margin:0}
+/* events */
+.events{display:grid;gap:12px}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.date{width:70px;text-align:center;border-radius:14px;background:var(--greenbg);color:#fff;padding:8px 4px;line-height:1.1}
+.date b{display:block;font:700 26px/1 "Libre Baskerville",serif}
+.date small{font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.ev h3{margin:0 0 2px;font:700 17px/1.3 "Open Sans",sans-serif;color:var(--ink)}
+.ev p{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:600px){.ev{grid-template-columns:auto minmax(0,1fr)}.ev .btn{grid-column:1/-1;justify-self:start}}
+/* join panel */
+.join{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--greenbg);color:#fff;border-radius:24px;padding:clamp(22px,4vw,40px)}
+.join h2{color:#fff}.join ul{margin:0 0 16px;padding-left:20px}
+.join .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.join .pics img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+@media(max-width:700px){.join{grid-template-columns:minmax(0,1fr)}}
+/* posts */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font-size:15px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--greenbg);border-color:var(--greenbg);color:#fff}
+.post{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.post img{width:100%;height:100%;object-fit:cover;min-height:170px}
+.post .body{padding:18px 22px}
+.tag{display:inline-block;background:var(--greenbg);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-left:8px}
+.post h3{margin:8px 0 6px;font:700 20px/1.3 "Open Sans",sans-serif;color:var(--green)}
+.post p{color:var(--ink);font-size:16px;margin:0 0 10px}
+.posts{display:grid;gap:16px}
+@media(max-width:640px){.post{grid-template-columns:minmax(0,1fr)}.post img{aspect-ratio:16/9;min-height:0}}
+/* photo-to-come tiles */
+.ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--sand);display:grid;place-items:center;color:var(--green)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:46%;opacity:.8}
+.place .ph{margin-bottom:12px}.place h3{margin-bottom:4px}.place p{font-size:15px;color:var(--soft);margin:0}
+/* two column inner layouts */
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:16px}
+.doc{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.doc svg{flex:none;color:var(--green)}
+ol.purp{padding-left:22px}ol.purp li{margin-bottom:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:22px}
+.cta h3{margin:0 0 4px}.cta p{margin:0}
+/* form */
+form{display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);min-height:44px}
+textarea{min-height:130px;resize:vertical}
+.msg{padding:12px 14px;border-radius:12px;background:var(--sand);display:none}
+/* footer */
+footer{background:var(--sand);margin-top:clamp(28px,4vw,56px);border-top:4px solid var(--gold)}
+footer .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:820px){footer .grid{grid-template-columns:minmax(0,1fr)}}
+footer h3{font-size:17px;margin-bottom:6px}footer p{font-size:16px}
+.ack{background:color-mix(in srgb,var(--card) 60%,transparent);border-radius:18px;padding:18px}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:14px;font-size:15px}
+.social{display:flex;gap:10px;align-items:center}
+/* search */
+dialog{border:0;border-radius:20px;padding:0;width:min(640px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,30,10,.45)}
+.sbox{padding:18px;display:grid;gap:12px}
+.sres a{display:block;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.sres a:hover{background:var(--sand)}.sres b{color:var(--green)}
+.sres small{display:block;color:var(--soft);font-size:14px}
+[data-page]{display:none}[data-page].show{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+</style>
+</head>
+<body>
+<a href="#main" class="btn" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<header id="top">
+  <div class="banner" id="homeBanner">
+    <div class="slides" id="slides" tabindex="0" aria-label="Photos of the St Arnaud district">
+      <figure class="slide" style="margin:0"><img src="images/banner-sunset.jpg" alt="Sunset over a wetland fringed with eucalypts"><figcaption>Sunset on the plains</figcaption></figure>
+      <figure class="slide" style="margin:0" id="scene1"><figcaption>Box-Ironbark forest (illustration until photos are added)</figcaption></figure>
+      <figure class="slide" style="margin:0" id="scene2"><figcaption>Wimmera wetlands (illustration until photos are added)</figcaption></figure>
+    </div>
+    <div class="hello"><b>Welcome to the St Arnaud Field Nats</b><span>Walks, talks and caring for the bush around St Arnaud. Everyone with an interest in nature is welcome.</span></div>
+    <button class="arrow l" id="prev" aria-label="Previous photo">&#8249;</button>
+    <button class="arrow r" id="next" aria-label="Next photo">&#8250;</button>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="pagebanner" id="pageBanner" hidden><img src="images/banner-sunset.jpg" alt=""><b id="pageName">About Us</b></div>
+  <nav class="menu" aria-label="Main menu">
+    <div class="wrap">
+      <button class="btn" id="menuBtn" aria-expanded="false" aria-controls="menuList">&#9776; Menu</button>
+      <ul id="menuList">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#explore">Explore</a></li>
+        <li><a href="#about-us">About Us</a></li>
+        <li><a href="#whats-on">What's On</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#photo-gallery">Photo Gallery</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#contact-us">Contact Us</a></li>
+      </ul>
+      <div class="tools">
+        <button class="iconbtn" id="searchBtn" aria-label="Search the site"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+        <a class="btn gold" href="#contact-us" data-join>Join the Club</a>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap titleblock">
+    <img src="images/logo.png" alt="Club logo: a Crested Bellbird on a branch">
+    <h1>St Arnaud Field Naturalists Club Inc.</h1>
+    <span class="sp"></span>
+  </div>
+</header>
+
+<main id="main">
+<!-- HOME -->
+<section data-page="home" data-title="Home">
+  <div class="wrap">
+    <p class="intro">St Arnaud is located at the Northern end of the Pyrenees Range on the Eastern edge of the Wimmera Plains of Victoria.<br><br>The St Arnaud Field Naturalists Club is a not for profit charitable organisation run by volunteers.</p>
+    <p class="aim">We aim to provide a voice for nature conservation in the St Arnaud region.</p>
+  </div>
+  <div class="wrap band">
+    <div class="grid g4">
+      <a class="card tile" href="#whats-on"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>What's On</b><span>Meetings and excursions</span></a>
+      <a class="card tile" href="#explore"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/></svg></span><b>Explore</b><span>Parks and reserves near town</span></a>
+      <a class="card tile" href="#photo-gallery"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg></span><b>Photo Gallery</b><span>Birds, orchids, fungi and more</span></a>
+      <a class="card tile jt" href="#contact-us" data-join><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5"/></svg></span><b>Join the Club</b><span>Membership and volunteering</span></a>
+    </div>
+  </div>
+  <div class="sandband band">
+    <div class="wrap">
+      <div class="head"><h2>Coming up</h2><a class="btn" href="#whats-on">See all events</a></div>
+      <div class="events" id="homeEvents"></div>
+      <p class="note" style="margin-top:12px">Sample dates for the preview. The committee will supply the real programme.</p>
+    </div>
+  </div>
+  <div class="wrap band">
+    <div class="join">
+      <div>
+        <h2>Come along, you'd be very welcome</h2>
+        <p>Walkers, birdwatchers, photographers, gardeners and families all enjoy the club. You don't need to know the names of things, just bring your curiosity.</p>
+        <ul><li>Monthly meetings with guest speakers</li><li>Excursions to reserves around the district</li><li>Hands-on conservation projects</li></ul>
+        <a class="btn gold" href="#contact-us" data-join>Become a member</a>
+      </div>
+      <div class="pics"><img src="images/excursion-rupanyup.jpg" alt="Club members on an excursion"><img src="images/spotted-harrier.jpg" alt="A Spotted Harrier perched in grass"><img src="images/eucalyptus-woodwardii.jpg" alt="Yellow flowers of Eucalyptus woodwardii"><img src="images/seed-workshop.jpg" alt="Members at a seed collection workshop"></div>
+    </div>
+  </div>
+  <div class="sandband" style="padding-block:18px"><div class="wrap"><h2 style="margin:0">Posts</h2></div></div>
+  <div class="wrap band">
+    <div class="chips" id="chips" role="group" aria-label="Filter posts by category"></div>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section data-page="explore" data-title="Explore St Arnaud and region">
+  <div class="wrap band">
+    <div class="cols">
+      <div>
+        <p>Pastoral development began before 1836 with Major Mitchell's explorations. Rapid clearing for agriculture and industry has left little more than 5% of the native vegetation.</p>
+        <div class="grid g2" style="margin:18px 0">
+          <div class="card"><h3>Western Goldfields bioregion</h3><p style="margin:0">Box-Ironbark vegetation communities</p></div>
+          <div class="card"><h3>Wimmera bioregion</h3><p style="margin:0">Buloke woodlands and Black-box / lignum wetlands</p></div>
+        </div>
+        <p>Remaining sites provide critical habitat for species now endangered or regionally extinct, including the Buloke tree, Stuart Mill Spider orchid, Powerful Owl and Growling grass frog.</p>
+      </div>
+      <div class="card"><h3>Parks and reserves</h3><p>Kara Kara National Park, St Arnaud Regional Park, Bolangum and Tottington Conservation Reserves, Wooroonook Lakes, Lake Buloke and more.</p><p class="note" style="margin:0">An interactive map of these can be added here once the site is built.</p></div>
+    </div>
+  </div>
+  <div class="sandband band"><div class="wrap">
+    <h2>Places to visit around town</h2>
+    <div class="grid g4" id="places"></div>
+  </div></div>
+  <div class="wrap band">
+    <div class="grid g3">
+      <div class="card"><h3>Local tours</h3><p style="margin:0">Historic Walking Trail and Mine History Trail by the St Arnaud Historical Society.</p></div>
+      <div class="card"><h3>Silo and Wall Art Trail</h3><p style="margin:0">Paintings and portraits by local artist Kyle Torney, starting in St Arnaud.</p></div>
+      <div class="card"><h3>More information</h3><p style="margin:0">Tourist Information Centre, Community Resource Centre and The Raillery Hub.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section data-page="about-us" data-title="About Us">
+  <div class="wrap band">
+    <div class="cols">
+      <div>
+        <h2>Formed in 1984 to protect rare native orchids</h2>
+        <p>The St Arnaud Field Naturalists Club was formed in April 1984 to protect rare native orchids in our local Box-Ironbark forest. Its founders had earlier formed the St Arnaud Natural History Group within the St Arnaud Historical Society, and enjoyed exploring the geology, flora and fauna, and the traces of the past in the local landscape.</p>
+        <h2 style="margin-top:28px">What we do</h2>
+        <div class="grid g2" style="margin-bottom:28px">
+          <div class="card"><h3>Meet and explore</h3><p style="margin:0">Monthly meetings, activities and excursions for members.</p></div>
+          <div class="card"><h3>Protect</h3><p style="margin:0">Special areas and endangered species, and support for Parks Victoria at key sites.</p></div>
+          <div class="card"><h3>Speak up</h3><p style="margin:0">Submissions to government on threats to biodiversity, as an apolitical conservation voice.</p></div>
+          <div class="card"><h3>Share</h3><p style="margin:0">Publications, collections and illustrations of natural history specimens.</p></div>
+        </div>
+        <h2>The Club's purposes</h2>
+        <ol class="purp"><li>To study nature in all aspects</li><li>To increase understanding, enjoyment and appreciation of the local natural environment</li><li>To promote the purposes of the Club through meetings, excursions, seminars and publications</li><li>To preserve and conserve Australian native flora, fauna and natural resources</li><li>To form collections and illustrations of natural history specimens</li></ol>
+      </div>
+      <div class="side">
+        <div class="card"><h3>Who we are</h3><p style="margin:0">Our Committee is elected annually. We operate under the Victorian Consumer Affairs Model Rules 2023 and are a child safe organisation under the Victorian Child Safe Standards.</p></div>
+        <div class="card"><h3>Club documents</h3><div id="docs"></div></div>
+        <div class="card"><h3>Our History</h3><p>Historical photos and the story of the club since 1984.</p><a class="btn" href="#resources">Read our history</a></div>
+        <div class="card"><h3>Committee</h3><p style="margin:0">President: Deborah Jenkins<br>Secretary: Haviva Perkal<br>Treasurer: Prue McAllister</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S ON -->
+<section data-page="whats-on" data-title="What's On">
+  <div class="wrap band">
+    <div class="cols">
+      <div>
+        <div class="tabs"><button class="chip" aria-pressed="true" data-tab="up">Upcoming</button><button class="chip" aria-pressed="false" data-tab="past">Past excursions</button></div>
+        <p class="note">Members and visitors welcome unless noted. Sample programme for the preview.</p>
+        <div class="events" id="allEvents"></div>
+      </div>
+      <div class="side">
+        <div class="card"><h3>Recent excursion</h3><div class="ph" style="margin-bottom:10px"><img src="images/excursion-rupanyup.jpg" alt="Club members at the Rupanyup wetlands"></div><p style="margin:0;font-weight:600">Wetlands of Rupanyup with the Avon Plains Banyena Landcare Group</p></div>
+        <div class="card"><h3>Before you come</h3><ul style="margin:0;padding-left:20px"><li>Check the weather and fire danger rating</li><li>Car pooling from the usual meeting point</li><li>Children welcome with a parent or carer</li><li>Bring water, a hat and sturdy shoes</li></ul></div>
+        <div class="card"><h3>Questions?</h3><p style="margin:0">Email starnaudfieldnats@gmail.com</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section data-page="projects" data-title="Projects">
+  <div class="wrap band">
+    <p class="aim" style="margin-top:0">Since 1984 the club has been fencing off and protecting natural areas to shield rare native flora from disturbance.</p>
+  </div>
+  <div class="wrap"><h2>Current projects</h2><div class="grid g3" id="projCurrent"></div></div>
+  <div class="sandband band" style="margin-top:36px"><div class="wrap"><h2>Ongoing projects</h2><div class="grid g4" id="projOngoing"></div></div></div>
+  <div class="wrap band"><div class="cta"><div><h3>Nominate a Significant Tree</h3><p>It may be unusual, historic, a local landmark or valuable habitat. Help the club build a database and nominate trees to Northern Grampians Shire Council for protection.</p></div><a class="btn solid" href="#contact-us">Nominate a tree</a></div></div>
+</section>
+
+<!-- GALLERY -->
+<section data-page="photo-gallery" data-title="Photo Gallery">
+  <div class="wrap band">
+    <p class="intro" style="margin-top:0">Photos taken by club members around St Arnaud. Choose a group to browse.</p>
+    <div class="grid g4" id="gallery" style="margin-top:24px"></div>
+  </div>
+  <div class="wrap"><div class="cta"><div><h3>Share your sightings</h3><p>Members can send photos with the species, date and location.</p></div><a class="btn solid" href="#contact-us">Submit a photo</a></div></div>
+</section>
+
+<!-- RESOURCES -->
+<section data-page="resources" data-title="Resources">
+  <div class="wrap band">
+    <p class="note">This page wasn't in the draft pack, so its contents follow the suggested menu (Documents, Useful websites, Newsletters) and are a first guess.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Newsletters</h3><p>Round the Traps, the club newsletter, with past issues to read online.</p><a class="btn" href="#home" data-cat="Newsletters">See newsletter posts</a></div>
+      <div class="card"><h3>Documents</h3><p>Constitution, policies, brochures and the club's history.</p><div id="docs2"></div></div>
+      <div class="card"><h3>Useful websites</h3><p>Field guides, Landcare networks and Parks Victoria links the committee recommends.</p><p class="note" style="margin:0">Links to be supplied by the committee.</p></div>
+    </div>
+    <div class="cta" style="margin-top:24px"><div><h3>Herbarium</h3><p>The club's herbarium specimens, being photographed and catalogued for online access.</p></div><a class="btn solid" href="#projects">See the project</a></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section data-page="contact-us" data-title="Contact Us and Join">
+  <div class="wrap band">
+    <div class="cols" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+      <div class="card">
+        <h2>Send us a message</h2>
+        <form id="contactForm">
+          <label for="cName">Name<input id="cName" name="name" required autocomplete="name"></label>
+          <label for="cEmail">Email<input id="cEmail" name="email" type="email" required autocomplete="email"></label>
+          <label for="cAbout">I'm interested in<select id="cAbout" name="about"><option>Membership</option><option>Events</option><option>Sightings</option><option>Nominating a tree</option><option>Other</option></select></label>
+          <label for="cMsg">Message<textarea id="cMsg" name="message" required></textarea></label>
+          <button class="btn solid" type="submit" style="justify-self:start">Send</button>
+          <p class="msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+      <div class="side">
+        <div class="card" id="join"><h2>Become a member</h2><p>Everyone with an interest in nature is welcome: walkers, birdwatchers, photographers, gardeners and families.</p><ul style="padding-left:20px"><li>Monthly meetings and excursions</li><li>The Round the Traps newsletter</li><li>Hands-on conservation projects</li></ul><p><b>Annual fee:</b> to be confirmed by the Treasurer <span class="sample">Sample</span></p><a class="btn gold" href="#contact-us">Download membership form</a></div>
+        <div class="card"><h3>Writing to us</h3><p style="margin:0">PO Box 244, St Arnaud, Vic 3478<br>starnaudfieldnats@gmail.com</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap band">
+    <div class="grid">
+      <div><h3>Writing to us</h3><p>PO Box 244, St Arnaud, Vic 3478</p><h3>Email us</h3><p><a href="mailto:starnaudfieldnats@gmail.com">starnaudfieldnats@gmail.com</a></p></div>
+      <div><h3>Getting in Touch</h3><p>President: Deborah Jenkins<br>Secretary: Haviva Perkal<br>Treasurer: Prue McAllister</p></div>
+      <div class="ack"><h3>Acknowledgement</h3><p style="margin:0">We acknowledge the Djaara people as the Traditional Owners of the St Arnaud area. We pay our respect to their culture and sensitivity to the land, and recognise their continuing connection to country. We pay our respects to their elders past and present.</p></div>
+    </div>
+  </div>
+  <div class="wrap fbar">
+    <div class="social">Follow us on <a href="https://www.instagram.com/" rel="noopener">Instagram</a> and <a href="https://www.facebook.com/" rel="noopener">Facebook</a></div>
+    <a href="#top" id="toTop">Back to top &#8593;</a>
+  </div>
+</footer>
+
+<dialog id="search" aria-label="Search">
+  <div class="sbox">
+    <div style="display:flex;gap:8px"><input id="q" type="search" placeholder="Search pages and posts, e.g. orchids" style="flex:1" aria-label="Search"><button class="iconbtn" id="closeSearch" aria-label="Close search">&#10005;</button></div>
+    <div class="sres" id="sres"></div>
+  </div>
+</dialog>
+
+<script>
+{
+const IMG={exc:"images/excursion-rupanyup.jpg",work:"images/seed-workshop.jpg",euc:"images/eucalyptus-woodwardii.jpg",harr:"images/spotted-harrier.jpg",bfly:"images/butterfly.jpg",insect:"images/insect.jpg",wax:"images/wax-garden.jpg"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const leaf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/></svg>';
+const docIc='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>';
+const ph=(img,alt)=>`<div class="ph">${img?`<img src="${img}" alt="${esc(alt)}">`:leaf}</div>`;
+
+/* banner scenes: drawn Box-Ironbark country until real photos go in */
+function scene(sky1,sky2,hill,trees,ground,water){
+  let s=7,r=()=>(s=s*16807%2147483647)/2147483647,t='';
+  for(let i=0;i<14;i++){const x=i*95+r()*40,h=120+r()*110,y=300;t+=`<g transform="translate(${x.toFixed(0)} ${y}) scale(${(h/200).toFixed(2)})"><use href="#tree"/></g>`}
+  return `<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk${hill.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient>
+  <g id="tree" fill="${trees}"><path d="M-4 0 L-2 -120 Q0 -150 3 -120 L5 0Z"/><ellipse cx="-30" cy="-150" rx="45" ry="22"/><ellipse cx="25" cy="-175" rx="50" ry="26"/><ellipse cx="0" cy="-205" rx="38" ry="20"/><path d="M0 -120 L-28 -148 M2 -130 L26 -170" stroke="${trees}" stroke-width="5"/></g></defs>
+  <rect width="1200" height="400" fill="url(#sk${hill.slice(1)})"/><path d="M0 230 Q200 150 420 200 T820 170 T1200 210 V400 H0Z" fill="${hill}" opacity=".7"/>
+  ${t}<rect y="295" width="1200" height="105" fill="${ground}"/>${water?`<ellipse cx="700" cy="350" rx="420" ry="26" fill="${water}" opacity=".85"/>`:''}</svg>`}
+$('#scene1').insertAdjacentHTML('afterbegin',scene('#f7d9a0','#fbeed2','#8a9a7a','#3d4a32','#7a6a3c'));
+$('#scene2').insertAdjacentHTML('afterbegin',scene('#9cc3d8','#e8f0e6','#6f8a76','#2f4a36','#6b7a44','#a9cbd6'));
+
+/* carousel */
+const slides=$('#slides'),n=slides.children.length;let cur=0;
+$('#dots').innerHTML=[...Array(n)].map((_,i)=>`<button aria-label="Show photo ${i+1}" data-i="${i}"></button>`).join('');
+const go=i=>{cur=(i+n)%n;slides.scrollTo({left:cur*slides.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const mark=()=>{cur=Math.round(slides.scrollLeft/slides.clientWidth);$$('#dots button').forEach((b,i)=>b.setAttribute('aria-current',i===cur))};
+slides.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+slides.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+
+/* events (sample) */
+const EV=[
+ {d:'12',m:'Jan',t:"Monthly members' meeting",x:"7.30pm, venue to be confirmed. Guest speaker and sightings round-up.",b:'Details'},
+ {d:'24',m:'Jan',t:'Excursion: local reserve walk',x:'Meet 9am. Easy walking. Bring water, hat and sturdy shoes.',b:'Details'},
+ {d:'7',m:'Feb',t:'Bird survey',x:'Regular survey site and time. Binoculars available to borrow.',b:'Register'},
+ {d:'21',m:'Feb',t:'Wax Garden working bee',x:'Maintenance at the Wax Garden Flora Reserve. Gloves provided.',b:'Register'},
+ {d:'7',m:'Mar',t:'Workshop with partner group',x:'Joint event with Buloke and Northern Grampians Landcare Network.',b:'Register'}];
+const PAST=[{d:'9',m:'Jul',t:'Wetlands of Rupanyup',x:'With the Avon Plains Banyena Landcare Group.',b:'Read report'},{d:'28',m:'Apr',t:'Natural Seed Collection and Storage Workshop',x:'Collecting and storing seed from local species.',b:'Read report'}];
+const evHTML=a=>a.map(e=>`<div class="ev"><div class="date"><b>${e.d}</b><small>${e.m}</small></div><div><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p></div><a class="btn" href="#whats-on">${e.b}</a></div>`).join('');
+$('#homeEvents').innerHTML=evHTML(EV.slice(0,2));$('#allEvents').innerHTML=evHTML(EV);
+$$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#allEvents').innerHTML=evHTML(b.dataset.tab==='up'?EV:PAST)});
+
+/* posts */
+const CATS=['All','News','Nature Notes','Newsletters','Projects','Reports','Excursions','BNGLCN','Plants','Animals','Fungi','Submissions','Events'];
+const POSTS=[
+ {date:'Jul 9',cat:'Excursions',img:IMG.exc,t:'Wetlands of Rupanyup with the Avon Plains Banyena Landcare Group',x:'Members joined the Avon Plains Banyena Landcare Group to explore the wetlands around Rupanyup.'},
+ {date:'Apr 28',cat:'Reports',img:IMG.work,t:'Natural Seed Collection and Storage Workshop',x:'A hands-on session on collecting, cleaning and storing seed from local native plants.'},
+ {date:'Mar 21',cat:'Plants',img:IMG.euc,t:'Eucalyptus woodwardii: a Western Australian beauty at home in St Arnaud',x:'Bright lemon flowers and silvery leaves make this street tree a standout in town.'},
+ {date:'Mar 20',cat:'Nature Notes',img:IMG.harr,t:'Spotted Harrier',x:'This Spotted Harrier (Circus assimilis) swept into our…'}];
+let cat='All';
+const drawPosts=()=>{
+  $('#chips').innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+  const list=POSTS.filter(p=>cat==='All'||p.cat===cat);
+  $('#posts').innerHTML=list.length?list.map(p=>`<article class="post"><img src="${p.img}" alt=""><div class="body"><span style="font-size:15px">${p.date}</span><span class="tag">${esc(p.cat)}</span><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><a class="btn" href="#home">Read more</a></div></article>`).join(''):`<div class="card">No ${esc(cat)} posts in this preview yet. On the real site this shows every post in the category.</div>`};
+$('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawPosts()}};
+drawPosts();
+
+/* explore places */
+$('#places').innerHTML=[['Wax Garden Flora Reserve','Wildflower walk with the club\'s new seat halfway round. Brochure download.',IMG.wax],['Viewpoint','Views over the Box-Ironbark forest and town. Brochure download.'],['Bell Rock Heritage Reserve','Heritage and natural history in one stop. Brochure download.'],['The Basin','St Arnaud State Forest walking tracks. Brochure download.']]
+ .map(([t,x,i])=>`<div class="card place">${ph(i,t)}<h3>${t}</h3><p>${x}</p></div>`).join('');
+
+/* documents */
+const DOCS=['Constitution','Code of Conduct policy','Landcare Child Safety Guidelines 2022'];
+$('#docs').innerHTML=$('#docs2').innerHTML=DOCS.map(d=>`<a class="doc" href="#resources">${docIc}${d}</a>`).join('');
+
+/* projects */
+const card=(t,x,i)=>`<div class="card place">${ph(i,t)}<h3>${t}</h3><p>${x}</p></div>`;
+$('#projCurrent').innerHTML=[['Website reconstruction','Rebuilding the club website to make it easier to find events, posts and resources.'],['Digitisation of the Herbarium',"Photographing and cataloguing the club's herbarium specimens for online access."],['Notable Trees of St Arnaud and District',"Recording the district's notable and significant trees.",IMG.euc]].map(a=>card(...a)).join('');
+$('#projOngoing').innerHTML=[['Bird Surveys','Regular surveys at local sites.',IMG.harr],['Small Milkwort monitoring','Comesperma polygaloides populations.'],['Wax Garden maintenance','Care of the Wax Garden Flora Reserve.',IMG.wax],['Banksia marginata seed','Seed collection from established orchards.',IMG.work]].map(a=>card(...a)).join('');
+
+/* gallery */
+$('#gallery').innerHTML=[['Birds',IMG.harr],['Flora',IMG.euc],['Orchids'],['Butterflies and Moths',IMG.bfly],['Insects',IMG.insect],['Fungi'],['Landscapes'],['Mosses'],['Reptiles'],['Amphibians'],['Fauna'],['Club Activities',IMG.exc]]
+ .map(([t,i])=>`<a class="card tile" href="#photo-gallery" style="padding:12px">${ph(i,t)}<b style="margin-top:6px">${t}</b></a>`).join('');
+
+/* routing */
+const pages=$$('[data-page]');
+const route=()=>{
+  let id=location.hash.slice(1);if(!pages.some(p=>p.dataset.page===id))id=id==='top'||id==='main'?null:'home';
+  if(!id)return;
+  pages.forEach(p=>p.classList.toggle('show',p.dataset.page===id));
+  $$('#menuList a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const home=id==='home';$('#homeBanner').hidden=!home;$('#pageBanner').hidden=home;
+  $('#pageName').textContent=pages.find(p=>p.dataset.page===id).dataset.title;
+  $('#menuList').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);route();
+$('#menuBtn').onclick=()=>{const o=$('#menuList').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
+$('#toTop').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};
+$$('[data-cat]').forEach(a=>a.addEventListener('click',()=>{cat=a.dataset.cat;drawPosts()}));
+
+/* contact form: preview only */
+$('#contactForm').onsubmit=e=>{e.preventDefault();const m=$('#formMsg');m.style.display='block';
+  m.textContent=`Thanks ${$('#cName').value.trim()}. This is a preview, so nothing was sent. On the finished site this message would go to starnaudfieldnats@gmail.com.`};
+
+/* search */
+const dlg=$('#search');
+$('#searchBtn').onclick=()=>{dlg.showModal?dlg.showModal():dlg.setAttribute('open','');$('#q').focus()};
+$('#closeSearch').onclick=()=>dlg.close();
+const index=[...pages.map(p=>({id:p.dataset.page,t:p.dataset.title,body:p.textContent.replace(/\s+/g,' ')})),...POSTS.map(p=>({id:'home',t:p.t,body:p.cat+' '+p.x}))];
+$('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2){$('#sres').innerHTML='';return}
+  const hits=index.filter(r=>(r.t+' '+r.body).toLowerCase().includes(q)).slice(0,8);
+  $('#sres').innerHTML=hits.length?hits.map(r=>{const i=r.body.toLowerCase().indexOf(q),sn=i<0?r.body.slice(0,90):r.body.slice(Math.max(0,i-40),i+60);return `<a href="#${r.id}"><b>${esc(r.t)}</b><small>…${esc(sn)}…</small></a>`}).join(''):'<p class="note">Nothing found. Try another word.</p>'};
+$('#sres').onclick=e=>{if(e.target.closest('a'))dlg.close()};
+}
+</script>
+</body>
+</html>
