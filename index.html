@@ -134,6 +134,14 @@ ol.purp{padding-left:22px}ol.purp li{margin-bottom:6px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:22px}
 .cta h3{margin:0 0 4px}.cta p{margin:0}
+.past{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px;margin-top:12px}
+.past th{background:var(--greenbg);color:#fff;text-align:left;padding:10px 14px;font-weight:700}
+.past td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.past tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sand) 50%,transparent)}
+.past td:first-child{font-weight:700;color:var(--green);white-space:nowrap}
+@media(max-width:700px){.past thead{display:none}.past,.past tbody,.past tr,.past td{display:block}.past{background:none;border:0}
+ .past tr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+ .past td,.past tbody tr:nth-child(even) td{border:0;padding:2px 0;background:none}.past td[data-l]:not(:first-child)::before{content:attr(data-l)": ";font-weight:700}}
 /* form */
 form{display:grid;gap:14px}
 label{font-weight:600;display:grid;gap:6px}
@@ -321,7 +329,9 @@ dialog::backdrop{background:rgba(10,30,10,.45)}
   </div>
   <div class="wrap"><h2>Current projects</h2><div class="grid g3" id="projCurrent"></div></div>
   <div class="sandband band" style="margin-top:36px"><div class="wrap"><h2>Ongoing projects</h2><div class="grid g4" id="projOngoing"></div></div></div>
-  <div class="wrap band"><div class="cta"><div><h3>Nominate a Significant Tree</h3><p>It may be unusual, historic, a local landmark or valuable habitat. Help the club build a database and nominate trees to Northern Grampians Shire Council for protection.</p></div><a class="btn solid" href="#contact-us">Nominate a tree</a></div></div>
+  <div class="wrap band"><h2>Future project</h2><div class="cta"><div><h3>Notable Trees of St Arnaud and Surrounds</h3><p>Recording the district's notable and significant trees. A tree may be unusual, historic, a local landmark or valuable habitat. Help the club build a database and nominate trees to Northern Grampians Shire Council for protection.</p></div><a class="btn solid" href="#contact-us">Nominate a tree</a></div></div>
+  <div class="wrap" style="padding-bottom:clamp(28px,4vw,56px)"><h2>Past fencing and protection projects</h2><p>Fences, signage and track work the club has carried out since 1984 to protect rare plants and special places.</p>
+    <table class="past"><thead><tr><th scope="col">Date</th><th scope="col">Location</th><th scope="col">Work done</th><th scope="col">Protecting</th></tr></thead><tbody id="projPast"></tbody></table></div>
 </section>
 
 <!-- GALLERY -->
@@ -458,8 +468,28 @@ $('#docs').innerHTML=$('#docs2').innerHTML=DOCS.map(d=>`<a class="doc" href="#re
 
 /* projects */
 const card=(t,x,i)=>`<div class="card place">${ph(i,t)}<h3>${t}</h3><p>${x}</p></div>`;
-$('#projCurrent').innerHTML=[['Website reconstruction','Rebuilding the club website to make it easier to find events, posts and resources.'],['Digitisation of the Herbarium',"Photographing and cataloguing the club's herbarium specimens for online access."],['Notable Trees of St Arnaud and District',"Recording the district's notable and significant trees.",IMG.euc]].map(a=>card(...a)).join('');
-$('#projOngoing').innerHTML=[['Bird Surveys','Regular surveys at local sites.',IMG.harr],['Small Milkwort monitoring','Comesperma polygaloides populations.'],['Wax Garden maintenance','Care of the Wax Garden Flora Reserve.',IMG.wax],['Banksia marginata seed','Seed collection from established orchards.',IMG.work]].map(a=>card(...a)).join('');
+$('#projCurrent').innerHTML=[['Website reconstruction','Rebuilding the club website to make it easier to find events, posts and resources.'],['Digitisation of the Herbarium',"Photographing and cataloguing the club's herbarium specimens for online access."]].map(a=>card(...a)).join('');
+$('#projOngoing').innerHTML=[['Bird Surveys','Regular surveys at local sites.',IMG.harr],['Small Milkwort monitoring','Monitoring <i>Comesperma polygaloides</i> populations.'],['Wax Garden maintenance','Care of the Wax Garden Flora Reserve.',IMG.wax],['<i>Banksia marginata</i> seed','Seed collection and storage from established orchards on PP.',IMG.work]].map(a=>card(...a)).join('');
+const PASTPROJ=[
+ ['1984','Hard Hills','7 line rabbit proof fence.','<i>Caladenia filamentosa</i>, Inland Pomaderris'],
+ ['2004-2006','Dalyenong NCR','7 line rabbit and wallaby proof fence. In conjunction with the DSE Biodiversity Unit Bendigo "Back from the Brink" Orchid Project.','Re-introduction of <i>Caladenia cruciformis</i>'],
+ ['2005-2006','The Basin','Signage and restoration work.','Biodiversity'],
+ ['2010','Mt Bolangum NCR','7 line rabbit, wallaby and kangaroo proof fence. In conjunction with the DSE Biodiversity Unit Orchid Project.','Re-introduction of <i>Thelymitra mackibbinnii</i>'],
+ ['2011','PP near Stuart Mill, now part of JC Griffin Reserve','6 ft high rabbit proof fence topped with stocklock.','Very old colony of Grey Grasstrees'],
+ ['2012','PP near Stuart Mill, now part of JC Griffin Reserve','Small rabbit proof fence.','<i>Caladenia cretacea</i>'],
+ ['2011','Stuart Mill NCR','7 line rabbit proof fence. 2 enclosures.','Grey Grasstree colony'],
+ ['2011','Kara Kara NP','7 line rabbit proof fence (study site).','<i>Comesperma polygaloides</i>'],
+ ['2012','Kara Kara NP','7 line rabbit proof fence (study site).','<i>Comesperma polygaloides</i>'],
+ ['2011-2012','PP near Stuart Mill','7 line rabbit proof enclosures.','<i>Caladenia cretacea</i>'],
+ ['2012','Hard Hills','7 line rabbit proof fence.','<i>Caladenia ampla</i>'],
+ ['2011-2015','Dalyenong Bushland Reserve','7 line rabbit proof fence. In conjunction with the DSE Biodiversity Unit Bendigo Orchid Project.','<i>Caladenia cretacea</i> and further establishment of same'],
+ ['2016','View Point','7 line rabbit proof fence. 4 small enclosures. Signage.','Grey Grasstree (<i>Xanthorrhea glauca</i> ssp. <i>angustissima</i>)'],
+ ['2016-2017','Wax Garden','Replacement of earlier fence. Area of reserve increased from 3.84 ha to 6.84 ha. Signage. Walking tracks.','Numerous threatened species'],
+ ['2016-2018','Stoney Creek NCR','7 line rabbit proof fence.','Lowly Greenhood orchid. Repair of a burnt out gully.'],
+ ['2017-2018','Moolerr Bushland Reserve',"Stocklock fencing with many double gates. In conjunction with Bush Heritage and Djaara. Signage.","75 ha of Blakely's Red Gum, Long-leaved Box and Buloke woodland"],
+ ['2017-2018','Bell Rock','Stocklock fencing. Signage. Walking tracks.','<i>Boronia anemonifolia</i>, Cane Speargrass, unique geological features and history']];
+const L=['Date','Location','Work done','Protecting'];
+$('#projPast').innerHTML=PASTPROJ.map(r=>`<tr>${r.map((c,k)=>`<td data-l="${L[k]}">${c}</td>`).join('')}</tr>`).join('');
 
 /* gallery */
 $('#gallery').innerHTML=[['Birds',IMG.harr],['Flora',IMG.euc],['Orchids'],['Butterflies and Moths',IMG.bfly],['Insects',IMG.insect],['Fungi'],['Landscapes'],['Mosses'],['Reptiles'],['Amphibians'],['Fauna'],['Club Activities',IMG.exc]]
